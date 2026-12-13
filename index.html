@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Letter Portal</title>
+<meta name="claude:search" content="A scroll-driven typographic animation. A giant yellow word, PORTAL, sits on a blue screen. Scrolling zooms the camera into the round letter O until its hole fills the screen and reveals the next page section. Similar to a letter-zoom or text-mask scroll transition.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{--paper:#ffffff;--ink:#13123a;--soft:#4b4878;--accent:#2a2fe0;--card:#f3f2fc;--cover:#2a2fe0;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0d0c24;--ink:#f0eeff;--soft:#aaa6dc;--accent:#9a8cff;--card:#17153a}}
+:root[data-theme="dark"]{--paper:#0d0c24;--ink:#f0eeff;--soft:#aaa6dc;--accent:#9a8cff;--card:#17153a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Newsreader",Georgia,serif;font-size:19px;line-height:1.55}
+.display{font-family:"Unbounded","Arial Black",Impact,system-ui,sans-serif;font-weight:800}
+.runway{height:600vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--cover)}
+.reveal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 24px;pointer-events:none}
+.reveal::before{content:"";position:absolute;inset:0;background:var(--paper);opacity:var(--wo,0)}
+.reveal div{max-width:960px;text-align:left;position:relative;opacity:var(--co,0)}
+.reveal h2{font-size:clamp(34px,7.4vw,92px);line-height:1;letter-spacing:-.035em;margin:0 0 24px}
+.reveal p{margin:0;max-width:52ch;color:var(--soft);font-size:clamp(18px,2vw,23px)}
+#front{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));text-align:center;color:#ffe9a0;font-size:17px;pointer-events:none}
+.hint i{display:block;width:2px;height:34px;margin:10px auto 0;background:linear-gradient(#ffe9a0,transparent)}
+.brand{position:absolute;left:22px;top:calc(18px + env(safe-area-inset-top,0px));font-family:"Unbounded",system-ui,sans-serif;font-weight:800;font-size:12px;color:#c9caff;pointer-events:none}
+.more{max-width:1100px;margin:0 auto;padding:6vh 24px 16vh}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border-radius:16px;padding:26px 26px 30px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.card h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em;color:var(--accent)}
+.card p{margin:0;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="runway" id="runway">
+  <div class="stage" id="stage">
+    <div class="reveal" id="reveal"><div>
+      <h2 class="display">You made it through the O.</h2>
+      <p>This is the next section. The letter was the doorway, and everything after it is regular page content you can replace.</p>
+    </div></div>
+    <svg id="front" role="img" aria-label="The word PORTAL. Scroll to zoom into the letter O.">
+      <defs>
+        <g id="W"></g>
+        <clipPath id="cp"><path id="cpd" clip-rule="evenodd"/></clipPath>
+      </defs>
+      <g id="zg">
+        <path id="cover" fill="none"/>
+        <g id="ext"></g>
+        <use href="#W" fill="#ffd23f"/>
+      </g>
+    </svg>
+    <div class="brand">LETTER PORTAL</div>
+    <div class="hint" id="hint">Scroll to dive into the O<i></i></div>
+  </div>
+</div>
+<section class="more">
+  <div class="cards">
+    <div class="card"><h3 class="display">Scroll is the camera</h3><p>Each bit of scroll pushes the zoom deeper into one letter.</p></div>
+    <div class="card"><h3 class="display">The letter is the frame</h3><p>The O is cut out of the cover, so the page behind it shows through.</p></div>
+    <div class="card"><h3 class="display">No seam</h3><p>When the hole outgrows the screen, the revealed section is simply the page.</p></div>
+  </div>
+</section>
+<script>
+(function(){
+  var D={"letters":["M-804 -375Q-706 -375 -635.5 -342Q-565 -309 -528 -249.5Q-491 -190 -491 -109Q-491 -29 -528 31Q-565 91 -635.5 124Q-706 157 -804 157H-1000V375H-1233V-375ZM-1000 -27H-819Q-775 -27 -750.5 -49Q-726 -71 -726 -109Q-726 -149 -750.5 -170Q-775 -191 -819 -191H-1000Z","M0 392Q-135 392 -236.5 343Q-338 294 -394.5 206Q-451 118 -451 0Q-451 -118 -394.5 -206Q-338 -294 -236.5 -343Q-135 -392 0 -392Q135 -392 236.5 -343Q338 -294 394.5 -206Q451 -118 451 0Q451 118 394.5 206Q338 294 236.5 343Q135 392 0 392ZM0 185Q67 185 115.5 162.5Q164 140 190 98.5Q216 57 216 0Q216 -57 190 -98.5Q164 -140 115.5 -162.5Q67 -185 0 -185Q-67 -185 -115.5 -162.5Q-164 -140 -190 -98.5Q-216 -57 -216 0Q-216 57 -190 98.5Q-164 140 -115.5 162.5Q-67 185 0 185Z","M771 115V375H538V-375H996Q1083 -375 1149 -344Q1215 -313 1252 -258Q1289 -203 1289 -129Q1289 -57 1252 -1.5Q1215 54 1149 84Q1132 93 1113 98L1316 375H1049L864 115ZM771 -51H961Q1005 -51 1029.5 -71Q1054 -91 1054 -129Q1054 -167 1029.5 -187Q1005 -207 961 -207H771Z","M1344 -375H2133V-168H1855V375H1622V-168H1344Z","M2783 -375 3119 375H2870L2813 240H2445L2388 375H2140L2475 -375ZM2735 54 2629 -199 2523 54Z","M3404 -375V168H3858V375H3171V-375Z"],"hole":"M0 185Q67 185 115.5 162.5Q164 140 190 98.5Q216 57 216 0Q216 -57 190 -98.5Q164 -140 115.5 -162.5Q67 -185 0 -185Q-67 -185 -115.5 -162.5Q-164 -140 -190 -98.5Q-216 -57 -216 0Q-216 57 -190 98.5Q-164 140 -115.5 162.5Q-67 185 0 185Z","a":216.0,"b":185.0,"box":[-1233.0,3858.0,-392.0,392.0],"upm":1000};
+  var NS='http://www.w3.org/2000/svg';
+  var runway=document.getElementById('runway'),W_=document.getElementById('W'),ext=document.getElementById('ext');
+  var zg=document.getElementById('zg'),cover=document.getElementById('cover'),cpd=document.getElementById('cpd');
+  var reveal=document.getElementById('reveal'),hint=document.getElementById('hint');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+  function smooth(a,b,x){x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)}
+
+  D.letters.forEach(function(d){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill-rule','evenodd');W_.appendChild(p)});
+  /* extrusion: stacked copies of the word, darker with depth */
+  var STEPS=9,DEPTH=5;
+  for(var k=STEPS;k>=1;k--){
+    var u=document.createElementNS(NS,'use');u.setAttribute('href','#W');
+    u.setAttribute('x',k*DEPTH);u.setAttribute('y',k*DEPTH);
+    u.setAttribute('fill','hsl(238,72%,'+(40-k*2.4)+'%)');ext.appendChild(u);
+  }
+
+  var W,H,s0,pos0,lnZ,C,target=0,cur=0,last=performance.now();
+  function layout(){
+    W=innerWidth;H=innerHeight;C={x:W/2,y:H/2};
+    var bw=D.box[1]-D.box[0];
+    s0=0.88*W/bw;
+    pos0={x:W/2-((D.box[0]+D.box[1])/2)*s0,y:H/2};
+    lnZ=Math.log(1.12*Math.sqrt(Math.pow(W/2/(D.a*s0),2)+Math.pow(H/2/(D.b*s0),2)));
+  }
+  function readScroll(){var r=runway.getBoundingClientRect(),max=r.height-innerHeight;target=clamp(-r.top/max,0,1)}
+  addEventListener('scroll',readScroll,{passive:true});
+  addEventListener('resize',function(){layout();readScroll()});
+
+  function frame(now){
+    var dt=Math.min(.05,(now-last)/1000);last=now;
+    cur+=(target-cur)*(reduce?1:1-Math.exp(-dt*6));
+    var t=clamp(cur/0.84,0,1),s=s0*Math.exp(lnZ*t),f=smooth(0,.65,t);
+    var px=pos0.x+(C.x-pos0.x)*f,py=pos0.y+(C.y-pos0.y)*f;
+    zg.setAttribute('transform','translate('+px+' '+py+') scale('+s+')');
+    var E=(W+H)/s,d='M'+(-E)+' '+(-E)+'H'+E+'V'+E+'H'+(-E)+'Z'+D.hole;
+    cover.setAttribute('d',d);cpd.setAttribute('d',d);
+    var wo=smooth(.86,.93,cur),co=smooth(.94,.99,cur);
+    reveal.style.setProperty('--wo',wo);reveal.style.setProperty('--co',co);reveal.firstElementChild.style.transform='translateY('+((1-co)*28)+'px)';reveal.style.pointerEvents=co>.9?'auto':'none';
+    hint.style.opacity=1-smooth(0,.04,cur);
+    requestAnimationFrame(frame);
+  }
+  layout();readScroll();cur=target;requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

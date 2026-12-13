@@ -1,6 +1,6 @@
 > **Credits:** **Fahham Bin Fayyaz**, developer at **BinFayyaz Devs**
 
-# Letter Portal 2
+# Letter Portal
 
 A scroll-driven SVG typographic zoom transition built with HTML, CSS, and vanilla JavaScript. A giant extruded yellow word **PORTAL** sits over a bold backdrop, and scrolling zooms the camera straight through the cutout hole of the letter `O` until it fills the viewport and reveals the content beneath.
 
